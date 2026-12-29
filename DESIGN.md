@@ -108,4 +108,4 @@ As regras do `AGENTS.md` continuam valendo: sem travessão, sem script embutido 
 - `design/fonts/`: os arquivos das fontes e as licenças.
 - `design/h-preto.svg` e `design/h-claro.svg`: o H da logo.
 
-Nada disso está ligado às páginas ainda: a pasta `design/` fica fora do `public/` e não vai ao ar. Na hora de usar, as fontes vão para `public/fonts/` e o caminho delas no CSS muda junto.
+As páginas no ar ainda não usam nada disso. Quem já usa é a home em teste, `src/pages/[teste].astro`, que só abre no `npm run dev`, em `/novo/`. Ela importa o `design/marca.css` direto, e o Astro leva as fontes junto.
