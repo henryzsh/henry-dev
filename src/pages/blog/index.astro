@@ -1,26 +1,23 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { dia, leitura, migalhas, pessoa, postsRecentes } from "../../data/site";
-import "../../styles/blog.css";
+import ItemTexto from "../../components/ItemTexto.astro";
+import { migalhas, pessoa, postsRecentes } from "../../data/site";
 
 const site = Astro.site!.origin;
-
 const posts = await postsRecentes();
 const dados = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Blog", name: "Blog do Henry Kauã", url: `${site}/blog/`, inLanguage: "pt-BR", author: pessoa(site) },
+    { "@type": "Blog", "@id": `${site}/blog/#blog`, name: "Blog do Henry Kauã", url: `${site}/blog/`, inLanguage: "pt-BR", author: { "@id": `${site}/#henry` }, blogPost: posts.map((p) => ({ "@id": `${site}/blog/${p.id}/#texto` })) },
+    pessoa(site),
     migalhas(site, [["Início", "/"], ["Blog", "/blog/"]]),
   ],
 };
 ---
-<Base titulo="Blog · Henry Kauã" descricao="Textos sobre como eu resolvo problemas de backend, automação e integração, sempre a partir de projetos reais." atual="blog" dados={dados}>
-<main id="conteudo" class="gut w lista-blog">
-<div class="bl-h"><p class="k">Blog</p><h1>Últimas atualizações</h1><p>Os textos mais recentes sobre automação, backend e os projetos que eu construí e coloquei no ar.</p></div>
-<div class="posts">
-{posts.map((p) => (
-<a class="post lido" href={`/blog/${p.id}/`}><div class="meta"><span class="chip">{p.data.categoria}</span><span>{dia(p.data.pubDate)}</span><span>{leitura(p.body)}</span></div><h2>{p.data.title}</h2><p>{p.data.resumo ?? p.data.description}</p><span class="ler">Ler texto</span></a>
-))}
-</div>
-</main>
+<Base titulo="Blog · Henry Kauã" descricao="Textos do Henry Kauã sobre dev, anime e jogos, com histórias de automações reais: o problema, o que eu fiz e o que mudou." dados={dados}>
+<main id="conteudo" class="sec"><div class="col">
+<a class="volta" href="/"><span class="seta tras" aria-hidden="true">←</span> Início</a>
+<h1 class="grande">Todos os textos</h1>
+<div>{posts.map((post) => <ItemTexto post={post} nivel="h2" />)}</div>
+</div></main>
 </Base>

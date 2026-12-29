@@ -22,3 +22,8 @@
 
 /img/*
   Cache-Control: public, max-age=2592000
+
+# O PDF abre no leitor do navegador, que o CSP das páginas pode bloquear. Fica fora das buscas porque tem telefone.
+/curriculo/*
+  ! Content-Security-Policy
+  X-Robots-Tag: noindex
