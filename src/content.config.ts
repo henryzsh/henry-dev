@@ -7,12 +7,14 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    // Texto do card na lista do blog; sem ele, vale a description.
-    resumo: z.string().optional(),
     pubDate: z.coerce.date(),
     categoria: z.enum(["Backend", "Privacidade", "Segurança", "Automação", "Casos"]),
-    // Mostra no fim do texto a caixa que leva ao case do projeto.
-    caso: z.literal("movimento").optional(),
+    // Ferramentas mostradas no topo do texto.
+    tags: z.array(z.string()).default([]),
+    // Imagem de compartilhamento própria (1200x630, em public/img); sem ela, vale a do site.
+    capa: z.string().optional(),
+    // false: a página continua no ar, mas não aparece na home, na lista do blog nem no RSS.
+    listado: z.boolean().default(true),
   }),
 });
 

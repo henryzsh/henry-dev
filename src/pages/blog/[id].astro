@@ -1,8 +1,8 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
-import { dia, pessoa, migalhas, leitura } from "../../data/site";
-import { linkWhatsapp } from "../../data/links";
+import { linkedin } from "../../data/links";
+import { dia, leitura, migalhas, ogPadrao, pessoa } from "../../data/site";
 import "../../styles/blog.css";
 
 export async function getStaticPaths() {
@@ -11,6 +11,7 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
+const { title, description, pubDate, categoria, tags, capa } = post.data;
 const { Content } = await render(post);
 const site = Astro.site!.origin;
 const url = `${site}/blog/${post.id}/`;
@@ -19,28 +20,32 @@ const dados = {
   "@graph": [
     {
       "@type": "BlogPosting",
-      headline: post.data.title,
-      description: post.data.description,
-      datePublished: post.data.pubDate.toISOString(),
-      dateModified: post.data.pubDate.toISOString(),
+      "@id": `${url}#texto`,
+      headline: title,
+      description,
+      datePublished: pubDate.toISOString(),
+      dateModified: pubDate.toISOString(),
       inLanguage: "pt-BR",
-      articleSection: post.data.categoria,
-      image: `${site}/og-image.png`,
+      articleSection: categoria,
+      keywords: tags.length ? tags : undefined,
+      wordCount: post.body?.split(/\s+/).filter(Boolean).length,
+      image: `${site}${capa ?? ogPadrao}`,
       mainEntityOfPage: url,
-      author: pessoa(site),
+      author: { "@id": `${site}/#henry` },
       publisher: { "@id": `${site}/#henry` },
     },
-    migalhas(site, [["Início", "/"], ["Blog", "/blog/"], [post.data.title, `/blog/${post.id}/`]]),
+    pessoa(site),
+    migalhas(site, [["Início", "/"], ["Blog", "/blog/"], [title, `/blog/${post.id}/`]]),
   ],
 };
 ---
-<Base titulo={`${post.data.title} · Henry Kauã`} descricao={post.data.description} atual="blog" tipo="article" dados={dados} publicado={post.data.pubDate}>
-<main id="conteudo" class="gut w"><article class="art">
-<a class="volta" href="/blog/">← Todos os textos</a>
-<div class="meta"><span class="chip">{post.data.categoria}</span><span>{dia(post.data.pubDate)}</span><span>{leitura(post.body)}</span></div>
-<h1>{post.data.title}</h1>
-<div class="corpo"><Content /></div>
-{post.data.caso === "movimento" && <div class="caixa"><h2>Quer ver como foi feito?</h2><p>O Movimento tem uma página com o case completo, com as alternativas que avaliei, como validei os números e as decisões que tomei.</p><div class="acoes"><a class="btn" href="/movimento/">Ver o case do Movimento</a><a class="btn btn-ghost" href={linkWhatsapp("Olá, Henry! Li seu blog e quero conversar.")} target="_blank" rel="noopener">Falar comigo</a></div></div>}
-<p class="autor">Escrito por Henry Kauã, desenvolvedor em Fortaleza.</p>
+<Base titulo={`${title} · Henry Kauã`} descricao={description} tipo="article" dados={dados} publicado={pubDate} imagem={capa} imagemAlt={capa && title}>
+<main id="conteudo" class="sec"><article class="col">
+<a class="volta" href="/#blog"><span class="seta tras" aria-hidden="true">←</span> Início</a>
+<p class="rot"><span class="marca" aria-hidden="true"></span><span>{categoria} · <time datetime={pubDate.toISOString().slice(0, 10)}>{dia(pubDate)}</time> · {leitura(post.body)}</span></p>
+<h1 class="grande">{title}</h1>
+{tags.length > 0 && <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>}
+<div class="prosa"><Content /></div>
+<p class="autor">Escrito por Henry Kauã, desenvolvedor em Fortaleza. <a href={linkedin} target="_blank" rel="noopener">Me chama no LinkedIn</a>.</p>
 </article></main>
 </Base>

@@ -1,0 +1,10 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { leitura } from "../data/site";
+interface Props { post: CollectionEntry<"blog">; nivel?: "h2" | "h3" }
+const { post, nivel: Titulo = "h3" } = Astro.props;
+---
+<a class="item" href={`/blog/${post.id}/`}>
+  <p class="rot"><span class="marca" aria-hidden="true"></span>{post.data.categoria} · {leitura(post.body)}</p>
+  <Titulo class="nome">{post.data.title}</Titulo>
+</a>

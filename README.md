@@ -4,7 +4,7 @@ Portfólio e blog do Henry Kauã (desenvolvedor), em `dev.henrykaua.com.br`.
 O site de vendas é outro projeto, em `henrykaua.com.br`.
 
 Astro, só HTML e CSS estáticos: nenhuma página manda JavaScript de framework. O único script
-(marca no menu a seção que está na tela, na home) é pequeno e vai num arquivo à parte: o CSP em
+(anima o personagem do topo) é pequeno e vai num arquivo à parte: o CSP em
 `public/_headers` não deixa script embutido no HTML.
 
 ## Comandos
@@ -20,39 +20,42 @@ Astro, só HTML e CSS estáticos: nenhuma página manda JavaScript de framework.
 ## Como é organizado
 
 ```
-src/layouts/Base.astro     <head>, topo, rodapé e o script do menu
-src/components/            topo, rodapé e as seções das páginas de projeto (components/home)
-src/pages/                 index, sobre, movimento, sugeriu, area, blog, 404, rss.xml e sitemap.xml
+src/layouts/Base.astro     <head> (SEO e compartilhamento), topo e rodapé
+src/components/            topo e item da lista de textos
+src/pages/                 index, blog, 404, rss.xml, sitemap.xml e llms.txt (resumo para buscadores com IA)
 src/content/blog/*.md      um arquivo por texto do blog
-src/data/                  links, projetos, números que se repetem (numeros.ts) e dados do Google (site.ts)
+src/data/                  links, cases, sites e dados do Google (site.ts)
 src/styles/                base.css (comum), home.css e blog.css (por página)
-public/                    fonte DM Sans, imagem do painel, favicon, robots e _headers (CSP)
+public/                    fonte Manrope, imagens, currículo, favicon, robots, _redirects e _headers (CSP)
+scripts/boneco.py          gera os quadros do personagem do topo
 wrangler.jsonc             Worker só de arquivos estáticos + domínio personalizado
 ```
 
 ## Novo texto no blog
 
-Crie `src/content/blog/nome-do-texto.md` com este cabeçalho (o `resumo` é o texto do card na lista;
-sem ele vale a `description`; se o valor tiver `: ` no meio, ponha entre aspas):
+Crie `src/content/blog/nome-do-texto.md` com este cabeçalho (se um valor tiver `: ` no meio, ponha entre
+aspas):
 
 ```md
 ---
 title: Título do texto
 description: Frase para o Google.
-resumo: Texto do card na lista do blog.
 pubDate: 2026-11-02
 categoria: Backend
+tags: [Python]
+capa: /img/og-nome-do-texto.png
 ---
 ```
 
 A categoria é uma destas: Backend, Privacidade, Segurança, Automação, Casos. O tempo de leitura é calculado pelo número de palavras.
-Se o texto fala do Movimento, acrescente `caso: movimento` no cabeçalho: ele ganha a caixa que leva ao case.
+`tags` e `capa` são opcionais. A `capa` é a imagem de compartilhamento (1200x630); sem ela vale a do site.
+Com `listado: false` a página fica no ar, mas fora da home, da lista do blog e do RSS.
+Se o texto é a história de um case, acrescente o card em `src/data/cases.ts`.
 
 ## Ao mexer em páginas fixas
 
-- Números que aparecem em mais de uma página (testes, sites medidos) ficam em `src/data/numeros.ts`. Eles envelhecem: o
-  comentário no topo do arquivo diz como reconferir cada um e a data da última conferência.
-- Mudou o conteúdo de sobre, movimento, sugeriu, area ou da home? Atualize `ATUALIZADO` em
+- As páginas antigas (sobre, movimento, sugeriu e area) levam para a home em `public/_redirects`. Se alguma voltar, tire a linha dela.
+- Mudou o conteúdo da home? Atualize `ATUALIZADO` em
   `src/data/site.ts`: é a data do sitemap.
 
 ## Deploy
