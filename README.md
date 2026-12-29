@@ -27,6 +27,7 @@ src/content/blog/*.md      um arquivo por texto do blog
 src/data/                  links, projetos, números que se repetem (numeros.ts) e dados do Google (site.ts)
 src/styles/                base.css (comum), home.css e blog.css (por página)
 public/                    fonte DM Sans, imagem do painel, favicon, robots e _headers (CSP)
+DESIGN.md e design/        guia da marca nova: regras, cores, fontes, logo e peças (ainda não ligado às páginas)
 wrangler.jsonc             Worker só de arquivos estáticos + domínio personalizado
 ```
 
