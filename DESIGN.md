@@ -43,6 +43,7 @@ O portfólio deve parecer da mesma pessoa, não ser a mesma página.
 - Conteúdo com no máximo 1120px. Todas as seções começam na mesma margem esquerda.
 - O espaço de cima e o de baixo da seção são iguais: 112px no computador e 72px no celular.
 - Cartão tem contorno fino e canto de 24px, sem sombra. Sombra só em janela com print e no que flutua por cima da página.
+- Botão, opção e campo têm canto de 12px, como os blocos da logo. O menu de cima tem canto de 23px. Só o selo é uma pílula, para não parecer botão.
 - Marcador, avatar e ícone são quadradinhos de canto arredondado. Redondo só no ponto da logo, no botão flutuante, no toque do dedo em animação e na bolinha de notificação.
 - O que se toca tem no mínimo 44px de altura.
 
@@ -75,6 +76,7 @@ Não proponha de novo sem um motivo novo:
 - quadrado solto como enfeite no cartão;
 - fonte com serifa no título;
 - degradê em forma de sol;
+- botão, campo e menu em pílula: foi trocado pelo canto de 12px;
 - foto do Henry na página de vendas.
 
 ## Antes de dar por pronto

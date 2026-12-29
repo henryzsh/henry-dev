@@ -23,10 +23,12 @@
   --esp-72:72px;
   --esp-112:112px;
   --raio-marcador:2.5px;
+  --raio-botao:12px;
   --raio-item:12px;
   --raio-janela:14px;
   --raio-caixa:18px;
   --raio-cartao:24px;
+  --raio-menu:23px;
   --raio-pilula:999px;
   --font-titulo:"Bricolage Estreita", "Arial Narrow", sans-serif;
   --font-texto:Manrope, system-ui, sans-serif;
@@ -39,7 +41,7 @@
 .hk-logo circle{fill:var(--laranja)}
 
 /* botões: preto sobre claro; dentro de .esc (fundo preto) invertem */
-.hk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 28px;border:1px solid var(--preto);border-radius:var(--raio-pilula);background:var(--preto);color:var(--off-white);font:700 15px/1.5 var(--font-texto);text-decoration:none;cursor:pointer;transition:scale .35s cubic-bezier(.34,1.56,.64,1),translate .3s cubic-bezier(.16,1,.3,1)}
+.hk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 28px;border:1px solid var(--preto);border-radius:var(--raio-botao);background:var(--preto);color:var(--off-white);font:700 15px/1.5 var(--font-texto);text-decoration:none;cursor:pointer;transition:scale .35s cubic-bezier(.34,1.56,.64,1),translate .3s cubic-bezier(.16,1,.3,1)}
 .hk-btn.fio{background:none;color:var(--preto)}
 .esc .hk-btn{border-color:var(--off-white);background:var(--off-white);color:var(--preto)}
 .esc .hk-btn.fio{border-color:#FAFAF780;background:none;color:var(--off-white)}
@@ -48,11 +50,11 @@
 :focus-visible{outline:3px solid var(--laranja);outline-offset:3px}
 
 /* cabeçalho de vidro */
-.hk-topo{display:flex;align-items:center;justify-content:space-between;max-width:1120px;height:68px;margin:0 auto;padding:0 11px 0 28px;border:1px solid #ffffffa6;border-radius:var(--raio-pilula);color:var(--preto);background:linear-gradient(180deg,#ffffff80,#ffffff1f 45%,#ffffff52),#fafaf7a6;-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 1px 0 #fff,0 14px 34px -14px #000b}
+.hk-topo{display:flex;align-items:center;justify-content:space-between;max-width:1120px;height:68px;margin:0 auto;padding:0 11px 0 28px;border:1px solid #ffffffa6;border-radius:var(--raio-menu);color:var(--preto);background:linear-gradient(180deg,#ffffff80,#ffffff1f 45%,#ffffff52),#fafaf7a6;-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 1px 0 #fff,0 14px 34px -14px #000b}
 .hk-topo nav{display:flex;align-items:center;gap:14px}
 .hk-topo nav a{display:flex;align-items:center;height:44px;padding:0 10px;color:inherit;font:600 15px var(--font-texto);text-decoration:none}
-.hk-topo nav .hk-falar{height:46px;padding:0 24px;border-radius:var(--raio-pilula);background:var(--preto);color:var(--off-white);font-weight:700}
-@media (max-width:899px){.hk-topo{height:60px;padding:0 8px 0 18px}.hk-topo nav{gap:4px}.hk-topo nav a{font-size:14px}.hk-topo nav .hk-falar{height:44px;padding:0 16px}.hk-topo .hk-logo{font-size:18px}.hk-topo .hk-logo svg{width:21px;height:21px}}
+.hk-topo nav .hk-falar{height:46px;padding:0 24px;border-radius:var(--raio-botao);background:var(--preto);color:var(--off-white);font-weight:700}
+@media (max-width:899px){.hk-topo{height:60px;border-radius:20px;padding:0 8px 0 18px}.hk-topo nav{gap:4px}.hk-topo nav a{font-size:14px}.hk-topo nav .hk-falar{height:44px;padding:0 16px}.hk-topo .hk-logo{font-size:18px}.hk-topo .hk-logo svg{width:21px;height:21px}}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.hk-topo{background:var(--off-white)}}
 @media (prefers-reduced-transparency:reduce){.hk-topo{background:var(--off-white);-webkit-backdrop-filter:none;backdrop-filter:none}}
 
@@ -88,10 +90,10 @@
 
 /* opções e campo */
 .hk-opcoes{display:flex;flex-wrap:wrap;gap:8px}
-.hk-opcoes button{min-height:44px;padding:0 18px;border:1px solid #0b0b0a80;border-radius:var(--raio-pilula);background:none;color:var(--preto);font:600 15px var(--font-texto);cursor:pointer}
+.hk-opcoes button{min-height:44px;padding:0 18px;border:1px solid #0b0b0a80;border-radius:var(--raio-botao);background:none;color:var(--preto);font:600 15px var(--font-texto);cursor:pointer}
 .hk-opcoes button[aria-pressed=true]{border-color:var(--preto);background:var(--preto);color:var(--off-white)}
 .hk-campo{display:block;font-size:14px;font-weight:600}
-.hk-campo input{display:block;box-sizing:border-box;width:100%;height:52px;margin-top:8px;padding:0 20px;border:1px solid #0b0b0a80;border-radius:var(--raio-pilula);background:none;color:var(--preto);font:500 16px var(--font-texto)}
+.hk-campo input{display:block;box-sizing:border-box;width:100%;height:52px;margin-top:8px;padding:0 20px;border:1px solid #0b0b0a80;border-radius:var(--raio-botao);background:none;color:var(--preto);font:500 16px var(--font-texto)}
 .hk-campo input::placeholder{color:#6B6A63;opacity:1}
 
 /* link no texto */
