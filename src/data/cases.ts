@@ -1,3 +1,6 @@
+/** Ícone de cada ferramenta (Devicon, licença MIT), em public/img/ferramentas. Tag sem ícone aparece só com o nome. */
+export const icones: Record<string, string> = { Python: "python", Playwright: "playwright", "SQL Server": "sql-server" };
+
 // Cards de "Problemas reais" na home. Cada um abre o texto do blog que conta a história: `texto` é o nome do .md.
 export const cases = [
   {

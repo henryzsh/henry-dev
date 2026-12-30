@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import ItemTexto from "../components/ItemTexto.astro";
-import { cases } from "../data/cases";
+import { cases, icones } from "../data/cases";
 import { curriculo, email, github, linkedin } from "../data/links";
 import { ATUALIZADO, pessoa, postsRecentes } from "../data/site";
 import { sites } from "../data/sites";
@@ -45,7 +45,7 @@ const dados = {
     <div class="cabeca"><h3>{c.nome}</h3><span class="area">{c.area} <span class="seta frente" aria-hidden="true">→</span></span></div>
     <div class="par"><span>O problema</span><p>{c.problema}</p></div>
     <div class="par"><span>O que eu fiz</span><p>{c.feito}</p></div>
-    <div class="fim"><strong><span class="marca" aria-hidden="true"></span>{c.resultado}</strong><ul class="tags">{c.tags.map((t) => <li>{t}</li>)}</ul></div>
+    <div class="fim"><strong><span class="marca" aria-hidden="true"></span>{c.resultado}</strong><ul class="tags">{c.tags.map((t) => <li class:list={{ ico: icones[t] }}>{icones[t] && <img src={`/img/ferramentas/${icones[t]}.svg`} width="20" height="20" alt="">}<span>{t}</span></li>)}</ul></div>
   </a>
   ))}
 </div></section>

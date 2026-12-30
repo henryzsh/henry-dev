@@ -49,7 +49,8 @@ capa: /img/og-nome-do-texto.png
 
 A categoria é uma destas: Automação, Dev, Anime, Jogos. O tempo de leitura é calculado pelo número de palavras.
 `tags` e `capa` são opcionais. A `capa` é a imagem de compartilhamento (1200x630); sem ela vale a do site.
-Se o texto é a história de um case, acrescente o card em `src/data/cases.ts`.
+Se o texto é a história de um case, acrescente o card em `src/data/cases.ts`. Ferramenta nova nas `tags`? Ponha o SVG em
+`public/img/ferramentas/` e o nome em `icones`; sem isso, ela aparece só com o nome.
 
 ## Ao mexer em páginas fixas
 
