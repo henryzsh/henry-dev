@@ -60,7 +60,10 @@ Se o texto é a história de um case, acrescente o card em `src/data/cases.ts`.
 
 ## Deploy
 
-`npm run deploy` publica em `dev.henrykaua.com.br`. Ele recusa se houver mudança sem commit, para o site no ar
+Automático: com o repositório conectado em Workers, `henry-dev`, Settings, Builds no painel do Cloudflare, cada merge na
+`main` publica o site. Build: `npm run build`. Deploy: `npx wrangler deploy`.
+
+Pelo computador: `npm run deploy` publica em `dev.henrykaua.com.br`. Ele recusa se houver mudança sem commit, para o site no ar
 sempre bater com o git. No primeiro deploy o Cloudflare cria o DNS e o
 certificado desse subdomínio (a zona `henrykaua.com.br` precisa estar na mesma conta).
 No site de vendas, a rota `/dev` já redireciona (301) para cá.
