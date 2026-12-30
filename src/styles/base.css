@@ -43,8 +43,6 @@ img { display: block; }
 .lead { max-width: 56ch; font-size: 18px; line-height: 1.65; color: var(--texto); }
 .nota { max-width: 62ch; color: var(--texto); }
 .tit-sec { display: flex; align-items: center; gap: 10px; font-size: 26px; font-weight: 400; letter-spacing: -.01em; line-height: 1.2; }
-.linha-t { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
-.breve { padding: 6px 10px; border-radius: 8px; background: var(--areia); font-size: 13px; font-weight: 600; line-height: 1.4; color: var(--texto); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tags li { padding: 5px 10px; border: 1px solid var(--linha); border-radius: 8px; background: var(--branco); font-size: 13px; font-weight: 500; line-height: 1.35; color: var(--preto); }
 .botoes { display: flex; flex-wrap: wrap; gap: 12px; }
