@@ -1,16 +1,17 @@
 ---
-import { getCollection, render } from "astro:content";
+import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import ItemTexto from "../../components/ItemTexto.astro";
 import { linkedin } from "../../data/links";
-import { dia, leitura, migalhas, ogPadrao, pessoa } from "../../data/site";
+import { dia, leitura, migalhas, ogPadrao, pessoa, postsRecentes } from "../../data/site";
 import "../../styles/blog.css";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog");
-  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+  const posts = await postsRecentes();
+  return posts.map((post) => ({ params: { id: post.id }, props: { post, outros: posts.filter((p) => p.id !== post.id).slice(0, 2) } }));
 }
 
-const { post } = Astro.props;
+const { post, outros } = Astro.props;
 const { title, description, pubDate, categoria, tags, capa } = post.data;
 const { Content } = await render(post);
 const site = Astro.site!.origin;
@@ -47,5 +48,10 @@ const dados = {
 {tags.length > 0 && <ul class="tags">{tags.map((t) => <li>{t}</li>)}</ul>}
 <div class="prosa"><Content /></div>
 <p class="autor">Escrito por Henry Kauã, desenvolvedor em Fortaleza. <a href={linkedin} target="_blank" rel="noopener">Me chama no LinkedIn</a>.</p>
-</article></main>
+</article>
+{outros.length > 0 && <aside class="col outros" aria-labelledby="outros">
+<h2 class="tit-sec" id="outros"><span class="marca" aria-hidden="true"></span>Leia também</h2>
+<div>{outros.map((p) => <ItemTexto post={p} />)}</div>
+</aside>}
+</main>
 </Base>

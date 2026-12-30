@@ -9,3 +9,5 @@
 .prosa code { padding: 2px 6px; border-radius: 4px; background: var(--areia); font: .88em/1.5 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
 .autor { padding-top: 20px; border-top: 1px solid var(--linha); font-size: 15px; color: var(--texto-fraco); }
 .autor a { color: var(--preto); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.outros { gap: 4px; margin-top: 48px; }
+.outros .item:last-child { padding-bottom: 0; border-bottom: 0; }
