@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import ItemTexto from "../components/ItemTexto.astro";
-import { cases } from "../data/cases";
+import { cases, icones } from "../data/cases";
 import { curriculo, email, github, linkedin } from "../data/links";
 import { ATUALIZADO, pessoa, postsRecentes } from "../data/site";
 import { sites } from "../data/sites";
@@ -9,7 +9,7 @@ import "../styles/home.css";
 
 const site = Astro.site!.origin;
 const posts = await postsRecentes();
-const descricao = "Trabalho com TI numa contabilidade em Fortaleza e crio RPA, automações e integrações. Aqui conto problemas reais que resolvi e escrevo sobre dev, anime e jogos.";
+const descricao = "Trabalho com TI numa contabilidade em Fortaleza e crio RPA, automações e integrações. Aqui conto problemas reais que resolvi e escrevo sobre outros assuntos do meu interesse.";
 const dados = {
   "@context": "https://schema.org",
   "@graph": [
@@ -32,21 +32,21 @@ const dados = {
 </div></section>
 
 <section id="blog" class="sec"><div class="col fio">
-  <div class="linha-t"><h2 class="tit-sec"><span class="marca" aria-hidden="true"></span>Últimos textos</h2><span class="breve">Mais em breve</span></div>
-  <p class="nota">Vou escrever sobre dev, anime e jogos.</p>
+  <h2 class="tit-sec"><span class="marca" aria-hidden="true"></span>Últimos textos</h2>
+  <p class="nota">Escrevo sobre dev e coisas do meu interesse.</p>
   <div>{posts.slice(0, 3).map((post) => <ItemTexto post={post} />)}</div>
   {posts.length > 3 && <a class="volta" href="/blog/">Todos os textos <span class="seta frente" aria-hidden="true">→</span></a>}
 </div></section>
 
 <section id="cases" class="sec"><div class="col fio">
-  <div class="linha-t"><h2 class="tit-sec"><span class="marca" aria-hidden="true"></span>Problemas reais, resolvidos em produção</h2><span class="breve">Mais em breve</span></div>
-  <p class="nota">Na Avanço Contabilidade, são 15 projetos em que sou o principal autor. Vou contar um por vez aqui.</p>
+  <h2 class="tit-sec"><span class="marca" aria-hidden="true"></span>Problemas reais, resolvidos em produção</h2>
+  <p class="nota">O que levava horas hoje sai em minutos.</p>
   {cases.map((c) => (
   <a class="case" href={`/blog/${c.texto}/`}>
     <div class="cabeca"><h3>{c.nome}</h3><span class="area">{c.area} <span class="seta frente" aria-hidden="true">→</span></span></div>
     <div class="par"><span>O problema</span><p>{c.problema}</p></div>
     <div class="par"><span>O que eu fiz</span><p>{c.feito}</p></div>
-    <div class="fim"><strong><span class="marca" aria-hidden="true"></span>{c.resultado}</strong><ul class="tags">{c.tags.map((t) => <li>{t}</li>)}</ul></div>
+    <div class="fim"><strong><span class="marca" aria-hidden="true"></span>{c.resultado}</strong><ul class="tags">{c.tags.map((t) => <li class:list={{ ico: icones[t] }}>{icones[t] && <img src={`/img/ferramentas/${icones[t]}.svg`} width="20" height="20" alt="">}<span>{t}</span></li>)}</ul></div>
   </a>
   ))}
 </div></section>
