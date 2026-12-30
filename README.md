@@ -1,40 +1,41 @@
-# henry-dev
+<p align="center">
+  <a href="https://dev.henrykaua.com.br"><img src="public/img/og-henry.png" alt="Henry Kauã, desenvolvedor full stack em Fortaleza" width="720"></a>
+</p>
 
-Portfólio e blog do Henry Kauã (desenvolvedor), em `dev.henrykaua.com.br`.
-O site de vendas é outro projeto, em `henrykaua.com.br`.
+<h1 align="center">dev.henrykaua.com.br</h1>
 
-Astro, só HTML e CSS estáticos: nenhuma página manda JavaScript de framework. O único script
-(anima o personagem do topo) é pequeno e vai num arquivo à parte: o CSP em
-`public/_headers` não deixa script embutido no HTML.
+<p align="center">Meu portfólio e blog de desenvolvedor.<br><strong><a href="https://dev.henrykaua.com.br">Ver o site no ar</a></strong></p>
 
-## Comandos
+Eu gosto de devolver tempo pras pessoas. Trabalho com TI numa contabilidade em Fortaleza e crio RPA, automações e integrações. Aqui eu conto os problemas reais que resolvi e escrevo sobre dev e outros assuntos do meu interesse.
 
-| Comando | O que faz |
-|---|---|
-| `npm run dev` | servidor local com recarga |
-| `npm run build` | gera o site em `dist/` |
-| `npm run typecheck` | confere os tipos das páginas (roda também no CI) |
-| `npm run preview` | serve o `dist/` localmente |
-| `npm run deploy` | build e publicação no Cloudflare (Workers com arquivos estáticos) |
+## Problemas reais, resolvidos em produção
 
-## Como é organizado
+| Projeto | O que mudou | Feito com |
+|---|---|---|
+| [Guias de FGTS](https://dev.henrykaua.com.br/blog/fgts-de-horas-para-minutos/) | De 1 a 2 horas para 10 a 15 minutos | Python e Playwright |
+| [Relatórios mensais do DP](https://dev.henrykaua.com.br/blog/relatorios-mensais-em-segundos/) | De 1 a 2 horas para segundos | Python e SQL Server |
 
+## Sobre este site
+
+- **Leve de verdade:** feito em [Astro](https://astro.build), entrega só HTML e CSS. O único script próprio anima o personagem do topo.
+- **Seguro:** nenhum script embutido na página e uma política de segurança (CSP) que só libera o que o site usa.
+- **Respeita quem visita:** conta visitas com o Cloudflare Web Analytics, sem cookie.
+- **Fácil de achar:** dados estruturados, mapa do site, RSS e um resumo em texto para buscadores com IA.
+
+## Rodar no seu computador
+
+Precisa do Node 22.23.4 ou mais novo.
+
+```bash
+npm install
+npm run dev
 ```
-src/layouts/Base.astro     <head> (SEO e compartilhamento), topo e rodapé
-src/components/            topo e item da lista de textos
-src/pages/                 index, blog, 404, rss.xml, sitemap.xml e llms.txt (resumo para buscadores com IA)
-src/content/blog/*.md      um arquivo por texto do blog
-src/data/                  links, cases, sites e dados do Google (site.ts)
-src/styles/                base.css (comum), home.css e blog.css (por página)
-public/                    fonte Manrope, imagens, currículo, favicon, robots, _redirects e _headers (CSP)
-scripts/boneco.py          gera os quadros do personagem do topo
-wrangler.jsonc             Worker só de arquivos estáticos + domínio personalizado
-```
 
-## Novo texto no blog
+Antes de enviar uma mudança, `npm run typecheck` e `npm run build` mostram se está tudo certo. O que entra na `main` vai ao ar sozinho, pela Cloudflare.
 
-Crie `src/content/blog/nome-do-texto.md` com este cabeçalho (se um valor tiver `: ` no meio, ponha entre
-aspas):
+## Publicar um texto
+
+Cada texto do blog é um arquivo Markdown com este cabeçalho:
 
 ```md
 ---
@@ -47,28 +48,8 @@ capa: /img/og-nome-do-texto.png
 ---
 ```
 
-A categoria é uma destas: Automação, Dev, Anime, Jogos. O tempo de leitura é calculado pelo número de palavras.
-`tags` e `capa` são opcionais. A `capa` é a imagem de compartilhamento (1200x630); sem ela vale a do site.
-Se o texto é a história de um case, acrescente o card em `src/data/cases.ts`. Ferramenta nova nas `tags`? Ponha o SVG em
-`public/img/ferramentas/` e o nome em `icones`; sem isso, ela aparece só com o nome.
+As categorias são Automação, Dev, Anime e Jogos. `tags` e `capa` são opcionais, e o tempo de leitura é calculado sozinho.
 
-## Ao mexer em páginas fixas
+## Contato
 
-- As páginas antigas (sobre, movimento, sugeriu e area) levam para a home em `public/_redirects`. Se alguma voltar, tire a linha dela.
-- Mudou o conteúdo da home? Atualize `ATUALIZADO` em
-  `src/data/site.ts`: é a data do sitemap.
-
-## Deploy
-
-Automático: com o repositório conectado em Workers, `henry-dev`, Settings, Builds no painel do Cloudflare, cada merge na
-`main` publica o site. Build: `npm run build`. Deploy: `npx wrangler deploy`.
-
-Pelo computador: `npm run deploy` publica em `dev.henrykaua.com.br`. Ele recusa se houver mudança sem commit, para o site no ar
-sempre bater com o git. No primeiro deploy o Cloudflare cria o DNS e o
-certificado desse subdomínio (a zona `henrykaua.com.br` precisa estar na mesma conta).
-No site de vendas, a rota `/dev` já redireciona (301) para cá.
-
-## Decisões
-
-Por que Astro, por que um projeto separado do site de vendas e o plano completo estão em
-`docs/ARQUITETURA.md` do repositório do site de vendas (privado).
+[GitHub](https://github.com/henryzsh) · [LinkedIn](https://www.linkedin.com/in/henry-kaua/) · [Quer um site?](https://henrykaua.com.br)
