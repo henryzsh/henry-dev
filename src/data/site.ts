@@ -11,7 +11,7 @@ export const ogPadrao = "/img/og-henry.png";
 export const dia = (d: Date) => d.toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
 // Data da última mudança de conteúdo nas páginas fixas. Atualize quando mexer em alguma delas (vai pro sitemap).
-export const ATUALIZADO = "2026-12-29";
+export const ATUALIZADO = "2026-12-30";
 
 // Tempo de leitura do texto do blog: palavras do .md divididas por 200 por minuto, no mínimo 1.
 export const leitura = (texto = "") => `${Math.max(1, Math.round(texto.split(/\s+/).filter(Boolean).length / 200))} min de leitura`;

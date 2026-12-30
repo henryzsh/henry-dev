@@ -9,4 +9,13 @@ export const cases = [
     tags: ["Python", "Playwright"],
     texto: "fgts-de-horas-para-minutos",
   },
+  {
+    nome: "Relatórios mensais do DP",
+    area: "Departamento Pessoal",
+    problema: "Um robô abria o Fortes e baixava quatro relatórios por empresa, um de cada vez, no ritmo das telas.",
+    feito: "Uma automação que lê o banco do Fortes, monta os PDFs e envia por e-mail, sem abrir o sistema.",
+    resultado: "De 1 a 2 horas para segundos",
+    tags: ["Python", "SQL Server"],
+    texto: "relatorios-mensais-em-segundos",
+  },
 ];
