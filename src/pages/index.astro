@@ -9,7 +9,7 @@ import "../styles/home.css";
 
 const site = Astro.site!.origin;
 const posts = await postsRecentes();
-const descricao = "Trabalho com TI numa contabilidade em Fortaleza e crio RPA, automações e integrações. Aqui conto problemas reais que resolvi e escrevo sobre dev, anime e jogos.";
+const descricao = "Trabalho com TI numa contabilidade em Fortaleza e crio RPA, automações e integrações. Aqui conto problemas reais que resolvi e escrevo sobre outros assuntos do meu interesse.";
 const dados = {
   "@context": "https://schema.org",
   "@graph": [
@@ -33,7 +33,7 @@ const dados = {
 
 <section id="blog" class="sec"><div class="col fio">
   <div class="linha-t"><h2 class="tit-sec"><span class="marca" aria-hidden="true"></span>Últimos textos</h2><span class="breve">Mais em breve</span></div>
-  <p class="nota">Vou escrever sobre dev, anime e jogos.</p>
+  <p class="nota">Escrevo sobre os problemas que resolvo programando e outros assuntos do meu interesse.</p>
   <div>{posts.slice(0, 3).map((post) => <ItemTexto post={post} />)}</div>
   {posts.length > 3 && <a class="volta" href="/blog/">Todos os textos <span class="seta frente" aria-hidden="true">→</span></a>}
 </div></section>
