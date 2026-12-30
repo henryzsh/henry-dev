@@ -56,5 +56,7 @@ const urlImagem = new URL(imagem, Astro.site);
 <Topo home={home} />
 <slot />
 <footer class="pe"><div><span>© {new Date().getFullYear()} Henry Kauã</span><span>Fortaleza, CE · Brasil</span></div></footer>
+{/* Cloudflare Web Analytics: conta visitas sem cookie. O token é público, só identifica o site. */}
+{import.meta.env.PROD && <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"9fea9c4b487f448ba70b4c402b4efc10"}'></script>}
 </body>
 </html>
