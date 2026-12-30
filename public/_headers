@@ -3,9 +3,9 @@
 # - script-src sem 'unsafe-inline': o astro.config.mjs manda todo script pra arquivo
 # - style 'unsafe-inline': o Astro põe o CSS pequeno dentro do HTML
 # - imagem só do próprio site: os ícones são SVG dentro do HTML, não precisam de data:
-# Não há nada de terceiros: sem rastreador, sem fonte externa.
+# - cloudflareinsights.com: Cloudflare Web Analytics, que conta visitas sem cookie. É a única coisa de fora.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
