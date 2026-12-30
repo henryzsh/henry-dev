@@ -8,13 +8,11 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
-    categoria: z.enum(["Automação", "Dev", "Privacidade", "Anime", "Jogos"]),
+    categoria: z.enum(["Automação", "Dev", "Anime", "Jogos"]),
     // Ferramentas mostradas no topo do texto.
     tags: z.array(z.string()).default([]),
     // Imagem de compartilhamento própria (1200x630, em public/img); sem ela, vale a do site.
     capa: z.string().optional(),
-    // false: a página continua no ar, mas não aparece na home, na lista do blog nem no RSS.
-    listado: z.boolean().default(true),
   }),
 });
 

@@ -1,8 +1,8 @@
 import { getCollection } from "astro:content";
 import { avanco, github, linkedin } from "./links";
 
-// Textos que aparecem nas listas, do mais novo para o mais antigo. Com `listado: false` a página existe, mas fica fora delas.
-export const postsRecentes = async () => (await getCollection("blog", (p) => p.data.listado)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+// Textos que aparecem nas listas, do mais novo para o mais antigo.
+export const postsRecentes = async () => (await getCollection("blog")).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 
 // Imagem de compartilhamento padrão. Ao trocar, mude o nome: WhatsApp e LinkedIn guardam a antiga pelo endereço.
 export const ogPadrao = "/img/og-henry.png";
