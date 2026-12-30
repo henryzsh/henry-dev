@@ -33,7 +33,7 @@ Com o PDF aceito, faltava garantir que ele chegasse só a quem devia. A automaç
 
 ## O que mudou
 
-O robô saiu de cena, e hoje o Fortes nem precisa ser aberto. O lote que levava cerca de uma a duas horas agora sai em segundos, com os e-mails já enviados, e a versão nova está rodando há um bom tempo.
+O robô saiu de cena, e hoje o Fortes nem precisa ser aberto. O lote que levava cerca de uma a duas horas agora sai em segundos, com os e-mails já enviados, e a versão nova está rodando há mais de seis semanas.
 
 Quase todo esse tempo de espera deixou de existir. O colaborador pode seguir com o restante do trabalho do setor, e um DP mais produtivo também é bom para o escritório, que consegue dar conta de mais com a mesma equipe.
 
