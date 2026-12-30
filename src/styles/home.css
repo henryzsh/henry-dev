@@ -1,5 +1,7 @@
 .abertura { gap: 24px; }
-#blog { padding-top: 0; }
+/* O respiro entre seções é só o de baixo da anterior; sem isto, ele dobra. */
+.sec + .sec { padding-top: 0; }
+#blog .item:last-child { padding-bottom: 0; border-bottom: 0; }
 #blog .col { gap: 8px; }
 #cases .col { gap: 14px; }
 
