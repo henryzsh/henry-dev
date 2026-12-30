@@ -8,7 +8,7 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
-    categoria: z.enum(["Backend", "Privacidade", "Segurança", "Automação", "Casos"]),
+    categoria: z.enum(["Automação", "Dev", "Privacidade", "Anime", "Jogos"]),
     // Ferramentas mostradas no topo do texto.
     tags: z.array(z.string()).default([]),
     // Imagem de compartilhamento própria (1200x630, em public/img); sem ela, vale a do site.

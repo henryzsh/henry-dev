@@ -1,7 +1,5 @@
 // Cards de "Problemas reais" na home. Cada um abre o texto do blog que conta a história: `texto` é o nome do .md.
-export type Case = { nome: string; area: string; problema: string; feito: string; resultado: string; tags: string[]; texto: string };
-
-export const cases: Case[] = [
+export const cases = [
   {
     nome: "Guias de FGTS",
     area: "Departamento Pessoal",

@@ -41,13 +41,13 @@ aspas):
 title: Título do texto
 description: Frase para o Google.
 pubDate: 2026-11-02
-categoria: Backend
+categoria: Dev
 tags: [Python]
 capa: /img/og-nome-do-texto.png
 ---
 ```
 
-A categoria é uma destas: Backend, Privacidade, Segurança, Automação, Casos. O tempo de leitura é calculado pelo número de palavras.
+A categoria é uma destas: Automação, Dev, Privacidade, Anime, Jogos. O tempo de leitura é calculado pelo número de palavras.
 `tags` e `capa` são opcionais. A `capa` é a imagem de compartilhamento (1200x630); sem ela vale a do site.
 Com `listado: false` a página fica no ar, mas fora da home, da lista do blog e do RSS.
 Se o texto é a história de um case, acrescente o card em `src/data/cases.ts`.
