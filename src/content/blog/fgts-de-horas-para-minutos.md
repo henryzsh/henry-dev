@@ -41,7 +41,7 @@ Outro risco é o PDF não baixar mesmo com a guia já gerada, o que poderia leva
 
 ## O que mudou
 
-Comecei o projeto para ajudar o Departamento Pessoal, e o efeito acabou passando dele. Com as conferências no lugar, deu para confiar a emissão à automação. O que levava uma ou duas horas agora leva uns 10 a 15 minutos, e o setor ganhou esse tempo sem precisar mais fazer o consignado à mão. Na TI, deixamos de consertar o robô a cada mudança no Fortes, que ficou guardado como plano B. Já são uns dois ou três meses rodando sem problema.
+Comecei o projeto para ajudar o Departamento Pessoal, e o efeito acabou passando dele. Com as conferências no lugar, deu para confiar a emissão à automação. O que levava uma ou duas horas agora leva uns 10 a 15 minutos, e o setor ganhou esse tempo sem precisar mais fazer o consignado à mão. Na TI, deixamos de consertar o robô a cada mudança no Fortes, que ficou guardado como plano B. Já são umas seis semanas rodando sem problema.
 
 ## O cliente também ganhou
 
