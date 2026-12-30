@@ -1,7 +1,7 @@
 # Cabeçalhos de segurança de todas as páginas (o Cloudflare aplica este arquivo aos arquivos estáticos).
 # Este site é vizinho do domínio com login (henrykaua.com.br), então segue o mesmo rigor do site de vendas.
 # - script-src sem 'unsafe-inline': o astro.config.mjs manda todo script pra arquivo
-# - style 'unsafe-inline': o CSS vai dentro do HTML e há style="..." em algumas páginas
+# - style 'unsafe-inline': o Astro põe o CSS pequeno dentro do HTML
 # - imagem só do próprio site: os ícones são SVG dentro do HTML, não precisam de data:
 # Não há nada de terceiros: sem rastreador, sem fonte externa.
 /*
