@@ -33,14 +33,13 @@ const dados = {
 
 <section id="blog" class="sec"><div class="col fio">
   <div class="linha-t"><h2 class="tit-sec"><span class="marca" aria-hidden="true"></span>Últimos textos</h2><span class="breve">Mais em breve</span></div>
-  <p class="nota">Escrevo sobre dev e o que mais estiver a fim.</p>
+  <p class="nota">Escrevo sobre dev e coisas do meu interesse.</p>
   <div>{posts.slice(0, 3).map((post) => <ItemTexto post={post} />)}</div>
   {posts.length > 3 && <a class="volta" href="/blog/">Todos os textos <span class="seta frente" aria-hidden="true">→</span></a>}
 </div></section>
 
 <section id="cases" class="sec"><div class="col fio">
   <div class="linha-t"><h2 class="tit-sec"><span class="marca" aria-hidden="true"></span>Problemas reais, resolvidos em produção</h2><span class="breve">Mais em breve</span></div>
-  <p class="nota">Rotinas de horas que reduzi para minutos.</p>
   {cases.map((c) => (
   <a class="case" href={`/blog/${c.texto}/`}>
     <div class="cabeca"><h3>{c.nome}</h3><span class="area">{c.area} <span class="seta frente" aria-hidden="true">→</span></span></div>
