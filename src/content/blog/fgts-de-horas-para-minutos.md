@@ -42,7 +42,7 @@ Outro risco é o PDF não baixar mesmo com a guia já gerada, o que poderia leva
 
 ## O que mudou
 
-Quando percebi que dava para levar tudo para o portal numa automação web, foi um alívio muito grande poder tirar isso do Fortes. O que levava uma ou duas horas agora leva uns 10 a 15 minutos, e o robô antigo ficou guardado como plano B. Já são uns dois ou três meses rodando sem problema. E o consignado ninguém tinha me pedido: eu percebi que dava, fui lá e fiz.
+Quando percebi que dava para levar tudo para o portal numa automação web, foi um alívio muito grande poder tirar isso do Fortes. O que levava uma ou duas horas agora leva uns 10 a 15 minutos, e o robô antigo ficou guardado como plano B. Já são umas seis semanas rodando sem problema. E o consignado ninguém tinha me pedido: eu percebi que dava, fui lá e fiz.
 
 ## E ainda saiu o aviso de pendências
 
