@@ -5,7 +5,7 @@ import { ATUALIZADO } from "../data/site";
 export const GET: APIRoute = async ({ site }) => {
   const posts = await getCollection("blog");
   const dia = (d: Date) => d.toISOString().slice(0, 10);
-  const textos = posts.map((p) => [`/blog/${p.id}/`, dia(p.data.pubDate)]);
+  const textos = posts.map((p) => [`/blog/${p.id}/`, dia(p.data.atualizado ?? p.data.pubDate)]);
   // Home e lista do blog mudam também quando sai texto novo: vale a data mais recente entre o manual e o último texto.
   const maisNovo = [ATUALIZADO, ...textos.map(([, d]) => d)].sort().at(-1)!;
   const fixas = ["/", "/blog/"].map((c) => [c, maisNovo]);

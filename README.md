@@ -48,6 +48,8 @@ capa: /img/og-nome-do-texto.png
 ---
 ```
 
+Mudou um texto já publicado? Acrescente `atualizado: AAAA-MM-DD` ao cabeçalho, para o Google saber.
+
 As categorias são Automação, Dev, Anime e Jogos. `tags` e `capa` são opcionais, e o tempo de leitura é calculado sozinho.
 
 ## Contato
