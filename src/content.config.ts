@@ -8,6 +8,8 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
+    /** Dia da última mudança no texto, se houve. */
+    atualizado: z.coerce.date().optional(),
     categoria: z.enum(["Automação", "Dev", "Anime", "Jogos"]),
     // Ferramentas mostradas no topo do texto.
     tags: z.array(z.string()).default([]),

@@ -12,7 +12,7 @@ export async function getStaticPaths() {
 }
 
 const { post, outros } = Astro.props;
-const { title, description, pubDate, categoria, tags, capa } = post.data;
+const { title, description, pubDate, atualizado, categoria, tags, capa } = post.data;
 const { Content } = await render(post);
 const site = Astro.site!.origin;
 const url = `${site}/blog/${post.id}/`;
@@ -25,7 +25,7 @@ const dados = {
       headline: title,
       description,
       datePublished: pubDate.toISOString(),
-      dateModified: pubDate.toISOString(),
+      dateModified: (atualizado ?? pubDate).toISOString(),
       inLanguage: "pt-BR",
       articleSection: categoria,
       keywords: tags.length ? tags : undefined,
